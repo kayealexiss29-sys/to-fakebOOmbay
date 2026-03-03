@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Bebi</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff5f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #555;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            max-width: 400px;
+            width: 90%;
+        }
+        img {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+        .message {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            min-height: 50px;
+        }
+        button {
+            background-color: #ffb7c5;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin: 5px;
+        }
+        button:hover {
+            transform: scale(1.05);
+            background-color: #ff99aa;
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="gallery">
+        <img id="doodle-img" src="https://placehold.co/200x200?text=Dooey+Eyes" alt="Doodle">
+        <div id="doodle-text" class="message">hi bebiiii</div>
+        
+        <div id="controls">
+            <button id="next-btn" onclick="nextStep()">Next</button>
+            <button id="mwah-btn" class="hidden" onclick="nextStep()">mwahhhh</button>
+        </div>
+
+        <div id="final-options" class="hidden">
+            <button onclick="showFinal(1)">iloveyouuutoosomuch</button>
+            <button onclick="showFinal(2)">iloveyouuu</button>
+        </div>
+    </div>
+
+    <div id="result-screen" class="hidden">
+        <img id="result-img" src="" alt="Result">
+        <div id="result-text" class="message"></div>
+        <button onclick="goBack()">Back</button>
+    </div>
+</div>
+
+<script>
+    let currentStep = 0;
+
+    const content = [
+        { img: "https://placehold.co/200x200?text=Dooey+Eyes", text: "hi bebiiii" },
+        { img: "https://placehold.co/200x200?text=Smiling+Widely", text: "hope u're doing good diyan" },
+        { img: "https://placehold.co/200x200?text=Hugging", text: "virtual hug muna!" },
+        { img: "https://placehold.co/200x200?text=Cute+Sad", text: "i miss you" },
+        { img: "https://placehold.co/200x200?text=Excited", text: "can't wait makauwi!" },
+        { img: "https://placehold.co/200x200?text=Sad+Cute", text: "hope u miss me too" },
+        { img: "https://placehold.co/200x200?text=Cute+Heart", text: "iloveyouuuusomuch!" },
+        { img: "https://placehold.co/200x200?text=Genuine+Smile", text: "good night bebiii" },
+        { img: "https://placehold.co/200x200?text=Kiss+Gesture", text: "mwahhhh" }, // Step 8
+        { img: "https://placehold.co/200x200?text=Shy+Kilig", text: "ihhhh" },
+        { img: "https://placehold.co/200x200?text=Cute+Smile", text: "hope you liked this" },
+        { img: "https://placehold.co/200x200?text=Kiss+Gesture+2", text: "iloveyouuusomuch mwahhh!" } // Step 11
+    ];
+
+    function nextStep() {
+        currentStep++;
+        if (currentStep < content.length) {
+            updateUI();
+        }
+    }
+
+    function updateUI() {
+        const item = content[currentStep];
+        document.getElementById('doodle-img').src = item.img;
+        document.getElementById('doodle-text').innerText = item.text;
+
+        // Special Buttons logic
+        const nextBtn = document.getElementById('next-btn');
+        const mwahBtn = document.getElementById('mwah-btn');
+        const finalOptions = document.getElementById('final-options');
+
+        // Reset visibility
+        nextBtn.classList.remove('hidden');
+        mwahBtn.classList.add('hidden');
+        finalOptions.classList.add('hidden');
+
+        if (currentStep === 8) { // Mwah step
+            nextBtn.classList.add('hidden');
+            mwahBtn.classList.remove('hidden');
+        } else if (currentStep === 11) { // Final step
+            nextBtn.classList.add('hidden');
+            finalOptions.classList.remove('hidden');
+        }
+    }
+
+    function showFinal(option) {
+        document.getElementById('gallery').classList.add('hidden');
+        document.getElementById('result-screen').classList.remove('hidden');
+        
+        const resImg = document.getElementById('result-img');
+        const resText = document.getElementById('result-text');
+
+        if (option === 1) {
+            resImg.src = "https://placehold.co/200x200?text=Male+Inlove+Kilig";
+            resText.innerText = "hihi, iloveyoumore";
+        } else {
+            resImg.src = "https://placehold.co/200x200?text=Crying+Sulking";
+            resText.innerText = "(sad crying noises)";
+        }
+    }
+
+    function goBack() {
+        document.getElementById('result-screen').classList.add('hidden');
+        document.getElementById('gallery').classList.remove('hidden');
+    }
+</script>
+
+</body>
+</html>
